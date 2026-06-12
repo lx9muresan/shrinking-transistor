@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shrinking Transistor — An Interactive History of FET Architectures</title>
+<meta name="description" content="A scroll-driven, measurable 3D history of how the transistor went from a flat road to fins, nanosheets and nanowires — planar MOSFET to FinFET to gate-all-around.">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="%230a0e12"/><rect x="6" y="18" width="20" height="6" rx="1" fill="%236a7178"/><rect x="9" y="8" width="3" height="10" fill="%235b8fd9"/><rect x="14.5" y="8" width="3" height="10" fill="%235b8fd9"/><rect x="20" y="8" width="3" height="10" fill="%235b8fd9"/><rect x="4" y="11" width="24" height="4" rx="1" fill="%23d4a843"/></svg>'>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+    "three": "./vendor/three/three.module.min.js",
+    "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<nav id="rail" aria-label="Timeline navigation"></nav>
+
+<header class="hero">
+  <p class="kicker">An interactive history of FET architectures</p>
+  <h1>The Shrinking Transistor</h1>
+  <p class="lede">
+    Every chip in your pocket holds billions of microscopic switches called
+    <b>transistors</b>. For fifty years we made them better the obvious way:
+    by shrinking a flat design. Then the flat design stopped working — and the
+    transistor had to grow into the third dimension to survive.
+  </p>
+  <p class="lede">
+    This page tells that story with real, rotatable 3D models — and a ruler.
+    Don't just read the nanometres. <b>Measure them.</b>
+  </p>
+  <div class="scroll-cue">▼ scroll</div>
+</header>
+
+<main>
+
+<!-- ============================ ERA 1: PLANAR ============================ -->
+<section class="era" id="era-planar" data-year="1960" data-accent="#4dd0e1">
+  <div class="era-grid">
+    <div class="era-text reveal">
+      <p class="kicker">1960 – 2011 · Planar MOSFET</p>
+      <h2>The flat years</h2>
+      <p>
+        In 1959–60, Mohamed Atalla and Dawon Kahng at Bell Labs built the first
+        <b>MOSFET</b> — a switch with no moving parts. Its design is beautifully
+        simple: a flat road of silicon (the <b>channel</b>) runs from an entrance
+        (the <b>source</b>) to an exit (the <b>drain</b>), with a doorman (the
+        <b>gate</b>) lying on top. Put a voltage on the gate and the road opens;
+        take it away and the road closes. That's it. That's the bit — the 1 and
+        the 0 of everything digital.
+      </p>
+      <p>
+        And it was magnificently shrinkable. Gordon Moore spotted the trend in
+        1965; Robert Dennard wrote down the recipe in 1974: <b>shrink every part
+        by the same factor</b> and the chip gets faster, cheaper <em>and</em> less
+        power-hungry, all at once. Intel's first microprocessor (1971) had features
+        10,000&nbsp;nm wide. By 2003, gates were about 50&nbsp;nm — two hundred
+        times smaller, on essentially the same flat blueprint.
+      </p>
+      <p>
+        Around 2005, the magic recipe broke. The gate touches the channel on
+        <b>one side only</b>, and at tiny sizes that single-handed grip fails:
+        electrons sneak beneath the gate's reach even when the door is "shut".
+        Engineers call the escape current
+        <span class="gloss" title="Current that flows through a transistor that is supposed to be switched off — wasted energy that becomes heat.">leakage</span>,
+        one of several
+        <span class="gloss" title="What goes wrong when the gate becomes so short that it loses authority over its own channel — the drain starts pulling electrons through uninvited.">short-channel effects</span>.
+        Chips ran hot. New materials — strained silicon (2003), metal gates with
+        high-k insulation (2007) — bought precious years. But the real problem
+        wasn't material. It was geometry.
+      </p>
+      <aside class="facts">
+        <h3>Key facts</h3>
+        <ul>
+          <li><b>First MOSFET:</b> Atalla &amp; Kahng, Bell Labs, 1959–60</li>
+          <li><b>Intel 4004 (1971):</b> 10&nbsp;µm features, 2,300 transistors</li>
+          <li><b>90&nbsp;nm node (2003):</b> ~50&nbsp;nm physical gate length</li>
+          <li><b>~2005:</b> Dennard scaling breaks down — leakage wins</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="viewer-shell reveal" data-viewer="planar"></div>
+  </div>
+</section>
+
+<!-- ============================ ERA 2: FINFET ============================ -->
+<section class="era" id="era-finfet" data-year="2011" data-accent="#ffb74d">
+  <div class="era-grid">
+    <div class="era-text reveal">
+      <p class="kicker">2011 · FinFET — the transistor goes 3D</p>
+      <h2>Raise the road into a wall</h2>
+      <p>
+        If a one-sided grip is the problem, give the doorman more sides. In 1999
+        a UC Berkeley team led by Chenming Hu — funded by DARPA precisely because
+        planar scaling looked doomed — published the fix: tip the channel up on
+        its edge. Raise the flat road into a thin vertical wall, a <b>fin</b>,
+        and drape the gate over it like a saddle. Now the gate grips the channel
+        from the left, the right <em>and</em> the top. <b>Three sides instead of
+        one.</b>
+      </p>
+      <p>
+        The fin has to be thin — thin enough that the gate's influence reaches
+        all the way through the silicon. In the first production fins that meant
+        about <b>8&nbsp;nm</b>: roughly thirty atoms. Grab the model and measure
+        it yourself. With three-sided control the door slams properly again:
+        leakage plummets, operating voltage drops, and the shrinking could continue.
+      </p>
+      <p>
+        Intel bet its whole 22&nbsp;nm process on the idea — announced May 2011,
+        shipped in Ivy Bridge processors in April 2012, the first high-volume
+        3D transistor in history. Within a few years every leading-edge fab had
+        followed, and FinFETs quietly powered a decade of phones and laptops.
+        But fins have limits too: the gate still misses the bottom face, and you
+        can't tune a fin's width — you can only add whole fins, one at a time.
+      </p>
+      <aside class="facts">
+        <h3>Key facts</h3>
+        <ul>
+          <li><b>Invented:</b> UC Berkeley (Hu, King Liu, Bokor), 1999</li>
+          <li><b>First high-volume:</b> Intel 22&nbsp;nm "Tri-Gate", 2011/12</li>
+          <li><b>Intel's first fins:</b> ~8&nbsp;nm wide, 34&nbsp;nm tall, 60&nbsp;nm pitch</li>
+          <li><b>Gate contact:</b> 3 of 4 sides</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="viewer-shell reveal" data-viewer="finfet"></div>
+  </div>
+</section>
+
+<!-- ========================= INTERLUDE: SCALE ============================ -->
+<section class="interlude" id="interlude" data-accent="#9ad1e8">
+  <div class="reveal">
+    <p class="kicker">Interlude</p>
+    <h2>How small is 8 nanometres?</h2>
+    <p class="intro">
+      Numbers with "nano" in them slide off the brain. Drag the slider to zoom
+      from a human hair down to a single atom — every step of the ruler below is
+      <b>ten times</b> smaller than the last.
+    </p>
+  </div>
+  <div class="scale-track reveal"></div>
+  <input class="scale-slider" type="range" min="0" max="1000" value="500" aria-label="zoom from hair to atom">
+  <p class="scale-readout" aria-live="polite"></p>
+</section>
+
+<!-- ========================== ERA 3: NANOSHEET ========================== -->
+<section class="era" id="era-nanosheet" data-year="2022" data-accent="#b388ff">
+  <div class="era-grid">
+    <div class="era-text reveal">
+      <p class="kicker">2022 · Nanosheet gate-all-around</p>
+      <h2>Wrap it all the way around</h2>
+      <p>
+        Fins ruled for a decade, but the doorman still missed one face: the
+        bottom. The endgame was obvious to everyone — cut the channel free of
+        the floor entirely, and let the gate flow <em>underneath</em> it too.
+        This is
+        <span class="gloss" title="A transistor whose gate completely surrounds the channel — touching it on every side.">gate-all-around</span>
+        (<b>GAA</b>): slice the fin into thin horizontal <b>nanosheets</b>,
+        stack them like a microscopic lasagna, suspend them in mid-air, and wrap
+        every sheet in gate on all four sides. Toggle the explode view to see
+        the stack hiding inside the gold.
+      </p>
+      <p>
+        Each sheet is about <b>5&nbsp;nm</b> thick — around twenty-five atoms —
+        and there's a bonus fins never offered: <b>width became a dial.</b>
+        Designers can order wide sheets for speed or narrow ones for low power,
+        instead of adding fins one lump at a time.
+      </p>
+      <p>
+        Samsung shipped first — 3&nbsp;nm "MBCFET" production announced June
+        2022. Intel followed with RibbonFET on its 18A process (volume production
+        2025, Panther Lake chips); TSMC's N2 nanosheets entered production in
+        late 2025. The leading edge of computing is now built from suspended
+        sheets of silicon.
+      </p>
+      <aside class="facts">
+        <h3>Key facts</h3>
+        <ul>
+          <li><b>First production GAA:</b> Samsung 3&nbsp;nm (3GAE), June 2022</li>
+          <li><b>IBM 2&nbsp;nm demo (2021):</b> 3 sheets, ~5&nbsp;nm thick, 12&nbsp;nm gate</li>
+          <li><b>Intel 18A RibbonFET:</b> volume production 2025</li>
+          <li><b>TSMC N2:</b> production from late 2025 · <b>Gate contact:</b> all 4 sides</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="viewer-shell reveal" data-viewer="nanosheet"></div>
+  </div>
+</section>
+
+<!-- ========================== ERA 4: NANOWIRE =========================== -->
+<section class="era" id="era-nanowire" data-year="LAB" data-accent="#69f0ae">
+  <div class="era-grid">
+    <div class="era-text reveal">
+      <p class="kicker">Research · Nanowire gate-all-around</p>
+      <h2>The thinnest hallway</h2>
+      <p>
+        Keep narrowing a nanosheet and eventually it's barely wider than it is
+        thick: a <b>nanowire</b>. Threads of silicon a few nanometres across,
+        each one completely encircled by the gate. Electrostatically, this is
+        the end of the road — the doorman holds the entire perimeter of the
+        hallway in one fist. Nothing sneaks past.
+      </p>
+      <p>
+        So why isn't your laptop full of them? Because a narrow road carries
+        little traffic. Each wire conducts only a sliver of the current a wide
+        sheet can, so for general-purpose chips the industry chose sheets.
+        Stacked nanowires remain the laboratory's scalpel: the geometry of
+        maximum control, studied for the day when nothing else is small enough.
+        This section describes research devices, not products you can buy.
+      </p>
+      <aside class="facts">
+        <h3>Key facts</h3>
+        <ul>
+          <li><b>Status:</b> research &amp; specialized devices</li>
+          <li><b>Wire cross-section:</b> roughly ~5&nbsp;nm in lab demos</li>
+          <li><b>Strength:</b> ultimate gate control (whole perimeter)</li>
+          <li><b>Weakness:</b> least current per channel</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="viewer-shell reveal" data-viewer="nanowire"></div>
+  </div>
+</section>
+
+<!-- ============================ ERA 5: FUTURE ============================ -->
+<section class="era" id="era-future" data-year="2030" data-accent="#ff80ab">
+  <div class="era-grid">
+    <div class="era-text reveal">
+      <span class="research-flag">Research preview — not in production</span>
+      <p class="kicker">~2030s · CFET &amp; vertical stacking</p>
+      <h2>When you can't shrink, stack</h2>
+      <p>
+        The channel is already about twenty-five atoms thick; there is not much
+        "smaller" left. So the frontier is turning <b>upward</b>. First the
+        <b>forksheet</b> — sheet pairs sharing a dividing wall, packed tighter.
+        Then the big one: the <b>CFET</b> (complementary FET), which takes the
+        two transistor types that make up every logic gate and stacks one
+        <em>directly on top of the other</em>, roughly halving the floor space
+        of all digital logic.
+      </p>
+      <p>
+        This is research, not product: imec, TSMC, Samsung/IBM and Intel showed
+        working CFET test devices through 2024 (imec's stacked pair: 18&nbsp;nm
+        gate length, with n- and p-devices 50&nbsp;nm apart vertically), and
+        industry roadmaps sketch production around 2031–32. The model here is a
+        stylized research-style stack — channel layers of different shapes
+        sharing one footprint, one gate ruling them all.
+      </p>
+      <p>
+        Sixty-five years ago the transistor was a flat road with a doorman lying
+        on top. Today it is a stack of suspended silicon ribbons, each thinner
+        than your DNA, wrapped in their gate on every side — and the next
+        generation will be skyscrapers of them. The road didn't just shrink.
+        It learned to stand up.
+      </p>
+      <aside class="facts">
+        <h3>Key facts</h3>
+        <ul>
+          <li><b>imec monolithic CFET demo:</b> VLSI 2024, 18&nbsp;nm gate length</li>
+          <li><b>TSMC CFET inverter:</b> IEDM 2024, 48&nbsp;nm gate pitch</li>
+          <li><b>Roadmaps:</b> CFET production ~2031–32 (imec A7/A5)</li>
+          <li><b>Status:</b> clearly research-stage</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="viewer-shell reveal" data-viewer="future"></div>
+  </div>
+</section>
+
+<!-- ============================= COMPARE ================================ -->
+<section class="compare-section" id="compare" data-accent="#7ec8ff">
+  <div class="reveal">
+    <p class="kicker">Side by side</p>
+    <h2>Three sides vs. all four</h2>
+    <p style="color:var(--text-dim);max-width:58ch">
+      The whole story in one comparison. Drag either model — the cameras move
+      together. Slide the gate transparency down and watch how the gold grips
+      the silicon: saddled over fins on the left, flowing completely around
+      sheets on the right.
+    </p>
+    <label class="sync-row"><input type="checkbox" id="sync-cams" checked> synchronized cameras</label>
+  </div>
+  <div class="compare-grid">
+    <div class="compare-col reveal">
+      <h3>FinFET <small>2011 · gate on 3 sides</small></h3>
+      <div class="viewer-shell" data-viewer="compareFin" data-compact></div>
+    </div>
+    <div class="compare-col reveal">
+      <h3>Nanosheet GAA <small>2022 · gate on 4 sides</small></h3>
+      <div class="viewer-shell" data-viewer="compareSheet" data-compact></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FOOTER ================================= -->
+<footer>
+  <h2>Notes &amp; sources</h2>
+  <div class="foot-cols">
+    <div>
+      <h3>About the models &amp; calibration</h3>
+      <p>
+        The 3D models are stylized, blocky teaching models — not to uniform
+        scale. Each viewer's ruler is calibrated on <b>one anchor dimension</b>,
+        matched to a published figure for that era; all other measurements use
+        the same factor and are approximate.
+      </p>
+      <table>
+        <tr><th>Era</th><th>Anchor</th><th>Real value</th></tr>
+        <tr><td>Planar</td><td>gate length</td><td>≈ 50 nm (90 nm node, 2003)</td></tr>
+        <tr><td>FinFET</td><td>fin width</td><td>≈ 8 nm (Intel 22 nm)</td></tr>
+        <tr><td>Nanosheet</td><td>sheet thickness</td><td>≈ 5 nm (IBM/Samsung class)</td></tr>
+        <tr><td>Nanowire</td><td>wire side</td><td>≈ 5 nm (research)</td></tr>
+        <tr><td>Future stack</td><td>thin layer</td><td>≈ 5 nm (approximate)</td></tr>
+      </table>
+      <p>
+        The full fact sheet with sources lives in
+        <a href="RESEARCH.md">RESEARCH.md</a>.
+      </p>
+    </div>
+    <div>
+      <h3>Selected sources</h3>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Dennard_scaling">Dennard scaling — Wikipedia</a></li>
+        <li><a href="https://spectrum.ieee.org/the-origins-of-intels-new-transistor-and-its-future">IEEE Spectrum — Origins of Intel's tri-gate transistor</a></li>
+        <li><a href="https://vcresearch.berkeley.edu/news/radical-new-intel-transistor-based-uc-berkeleys-finfet">UC Berkeley — FinFET history</a></li>
+        <li><a href="https://www.realworldtech.com/intel-22nm-finfet/">RealWorldTech — Intel's 22 nm Tri-Gate</a></li>
+        <li><a href="https://news.samsung.com/global/samsung-begins-chip-production-using-3nm-process-technology-with-gaa-architecture">Samsung — 3 nm GAA production (2022)</a></li>
+        <li><a href="https://spectrum.ieee.org/nanosheets-ibms-path-to-5nanometer-transistors">IEEE Spectrum — IBM nanosheets</a></li>
+        <li><a href="https://www.tomshardware.com/news/ibm-unveils-worlds-first-2nm-chip-with-nanosheet-tech-intel-and-samsung-to-benefit">Tom's Hardware — IBM 2 nm demo</a></li>
+        <li><a href="https://www.imec-int.com/en/press/imec-demonstrates-functional-monolithic-cfet-devices-stacked-bottom-and-top-contacts">imec — functional monolithic CFETs</a></li>
+        <li><a href="https://www.nist.gov/system/files/documents/2017/05/09/doe-scale-of-things-18-jan-05.pdf">NIST — The Scale of Things</a></li>
+      </ul>
+      <h3>Credits</h3>
+      <p>
+        Built with <a href="https://threejs.org">Three.js</a>. STL teaching
+        models provided with the project. History summarized conservatively —
+        corrections welcome via the repository.
+      </p>
+    </div>
+  </div>
+</footer>
+
+</main>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
