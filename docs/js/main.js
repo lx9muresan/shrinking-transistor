@@ -163,6 +163,35 @@ const lazy = new IntersectionObserver((entries) => {
 shells.forEach((s) => lazy.observe(s));
 
 // ---------------------------------------------------------------------------
+// Light / dark theme toggle (initial theme is set pre-paint by an inline script)
+// ---------------------------------------------------------------------------
+const themeToggle = $('#theme-toggle');
+if (themeToggle) {
+  const root = document.documentElement;
+  const themeColor = $('meta[name="theme-color"]');
+  const syncToggle = () => {
+    const light = root.dataset.theme === 'light';
+    $('.tt-label', themeToggle).textContent = light ? 'Dark' : 'Light';
+    themeToggle.setAttribute('aria-pressed', String(light));
+    themeToggle.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+    if (themeColor) themeColor.setAttribute('content', light ? '#eef1f5' : '#0a0e12');
+  };
+  syncToggle();
+  themeToggle.addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ts-theme', next); } catch (e) { /* private mode */ }
+    syncToggle();
+  });
+  // Follow OS changes only until the user makes an explicit choice.
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+    let saved = null;
+    try { saved = localStorage.getItem('ts-theme'); } catch (err) { /* ignore */ }
+    if (!saved) { root.dataset.theme = e.matches ? 'light' : 'dark'; syncToggle(); }
+  });
+}
+
+// ---------------------------------------------------------------------------
 // ESC clears measurements / leaves measure mode
 // ---------------------------------------------------------------------------
 document.addEventListener('keydown', (e) => {
