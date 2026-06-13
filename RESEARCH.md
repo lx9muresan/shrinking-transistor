@@ -88,28 +88,33 @@ in a footnote in each viewer.
 |---|---|---|---|---|
 | Planar MOSFET | obj_1 (flat device) | gate length = 20 u | ≈ 50 nm (Intel 90 nm node physical gate, 2003 — planar near its limit) | **2.5** |
 | FinFET | obj_1 (fin device) | fin width = 7.38 u | ≈ 8 nm (Intel 22 nm fin) | **1.084** |
-| Nanosheet GAA | obj_4 | sheet thickness = 2 u | ≈ 5 nm (IBM/Samsung-class nanosheet) | **2.5** |
+| Nanosheet GAA | obj_4 (also compare mode) | sheet thickness = 2 u | ≈ 5 nm (IBM/Samsung-class nanosheet) | **2.5** |
 | Nanowire GAA | obj_5 | wire side = 2 u | ≈ 5 nm (research-stage wire) | **2.5** |
-| Future stack | obj_2 | thin layer = 2 u | ≈ 5 nm (research-stage, approximate) | **2.5** |
-| Compare: nanosheet | obj_3 | sheet thickness = 2 u | ≈ 5 nm | **2.5** |
+| Forksheet (future section) | obj_3 | sheet thickness = 2 u | ≈ 5 nm (research-stage) | **2.5** |
+| CFET-style stack (future section) | obj_2 | thin layer = 2 u | ≈ 5 nm (research-stage, approximate) | **2.5** |
 
 ## 8. Model geometry analysis (why eras map to models the way they do)
 
 The five STLs were analyzed (connected-component split + solid cross-sections
-through each gate). Findings, which drive the era ↔ model mapping:
+through each gate), and the findings were later confirmed by the labels the
+model author **engraved on each gate** (visible in the viewers). This drives an
+era ↔ model mapping that differs from the original brief in two places:
 
 - **obj_1** contains **two** devices side by side: a flat-channel device with a
-  gate bar on top (true planar MOSFET, 1-side gate contact) and a device with
-  two fins (7.38 u wide × 10 u tall) under a draped gate (true FinFET, 3-side
-  contact, gate does *not* pass beneath the fins). The site splits this file
-  into the Era-1 and Era-2 viewers.
-- **obj_2** is a gate-all-around stack of five channel slabs of mixed thickness
-  (2/2/9/2/3 u) fully wrapped by the gate — used for the research-stage
-  "stacking the future" teaser.
-- **obj_3** is a nanosheet GAA model (2 stacks × 3 sheets) whose two stacks
-  flank a central silicon wall (forksheet-like) — used in compare mode.
-- **obj_4** is the cleanest nanosheet GAA model (2 stacks × 3 sheets with gate
-  material fully between the stacks) — used as the Era-3 hero.
+  gate bar on top (gate engraved "Planar FET" — 1-side contact) and a device
+  with two fins, labeled p and n, 7.38 u wide × 10 u tall, under a draped gate
+  (engraved "FinFET" — 3-side contact; the gate does *not* pass beneath the
+  fins). The site splits this file into the Era-1 and Era-2 viewers — and the
+  fin device is also the left half of compare mode.
+- **obj_2** (gate engraved **"CFET"**) is a vertical stack of five channel
+  slabs of mixed thickness (2/2/9/2/3 u) fully wrapped by one gate — the
+  CFET-style model in the future section.
+- **obj_3** (gate engraved **"Forksheet"**) is 2 sheet-stacks (3 sheets each,
+  labeled p and n) flanking a central silicon wall — the forksheet model in
+  the future section.
+- **obj_4** is the clean nanosheet GAA model (2 stacks × 3 sheets with gate
+  material fully between the stacks) — the Era-3 hero and the right half of
+  compare mode.
 - **obj_5** is a nanowire GAA model (2 stacks × 3 wires of 2×2 u cross-section)
   — the Era-4 hero.
 - Each model has a different "up" axis in file coordinates (obj_1: +Z,

@@ -110,7 +110,7 @@ export class Viewer {
 
       const r = model.radius;
       this.controls.target.copy(model.center);
-      this.camera.position.set(model.center.x + r * 1.5, model.center.y + r * 0.9, model.center.z + r * 1.7);
+      this.camera.position.set(model.center.x + r * 1.7, model.center.y + r * 1.05, model.center.z + r * 1.95);
       this.camera.near = r / 50; this.camera.far = r * 40;
       this.controls.minDistance = r * 0.6;
       this.controls.maxDistance = r * 6;
@@ -208,7 +208,7 @@ export class Viewer {
     if (!this.loaded) return;
     const r = this.model.radius, c = this.model.center;
     this.controls.target.copy(c);
-    this.camera.position.set(c.x + r * 1.5, c.y + r * 0.9, c.z + r * 1.7);
+    this.camera.position.set(c.x + r * 1.7, c.y + r * 1.05, c.z + r * 1.95);
     this.controls.update();
   }
 
@@ -235,10 +235,10 @@ export class Viewer {
     this._updateExplode(dt);
     this.controls.update();
 
-    const dpr = renderer.getPixelRatio();
-    const width = Math.round(r.width * dpr), height = Math.round(r.height * dpr);
-    const left = Math.round(r.left * dpr);
-    const bottom = Math.round((window.innerHeight - r.bottom) * dpr);
+    // setViewport/setScissor take CSS pixels; three.js applies the pixel ratio.
+    const left = Math.round(r.left);
+    const bottom = Math.round(window.innerHeight - r.bottom);
+    const width = Math.round(r.width), height = Math.round(r.height);
     renderer.setViewport(left, bottom, width, height);
     renderer.setScissor(left, bottom, width, height);
     this.camera.aspect = r.width / r.height;
@@ -272,13 +272,13 @@ function loop(now) {
   for (const v of viewers) {
     if (!v.loaded) continue;
     if (v.visible()) {
-      if (!any) { renderer.setScissor(0, 0, canvas.width, canvas.height); renderer.clear(); any = true; }
+      if (!any) { renderer.setScissor(0, 0, window.innerWidth, window.innerHeight); renderer.clear(); any = true; }
       v.render(dt);
       v.uploaded = true;
     } else if (Math.abs(v.viewportDistance()) > 2.5) {
       v.releaseGPU();
     }
   }
-  if (!any) { renderer.setScissor(0, 0, canvas.width, canvas.height); renderer.clear(); }
+  if (!any) { renderer.setScissor(0, 0, window.innerWidth, window.innerHeight); renderer.clear(); }
 }
 requestAnimationFrame(loop);

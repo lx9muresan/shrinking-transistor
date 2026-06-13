@@ -162,15 +162,29 @@ export const MODELS = {
   },
 
   compareSheet: {
-    file: 'models/obj_3.stl',
-    orient: 'ydown',
+    file: 'models/obj_4.stl',
+    orient: 'xdown',
     nmPerUnit: 2.5,
     anchorNote: 'Calibrated to sheet thickness ≈ 5 nm.',
     classify: { kind: 'gaa' },
     explode: { gate: [0, 20, 0], source: [-12, 0, 0], drain: [12, 0, 0], substrate: [0, -8, 0] },
     chips: [],
     legend: legend(
-      'Sheets: the gate wraps each channel on all four sides. (This model’s two stacks share a central silicon wall — a cousin of the research "forksheet" layout.)',
+      'Sheets: the gate wraps each channel on all four sides.',
+    ),
+  },
+
+  forksheet: {
+    file: 'models/obj_3.stl',
+    orient: 'ydown',
+    nmPerUnit: 2.5,
+    anchorNote: 'Calibrated to sheet thickness ≈ 5 nm (research-stage, approximate).',
+    classify: { kind: 'gaa' },
+    explode: { gate: [0, 20, 0], source: [-12, 0, 0], drain: [12, 0, 0], substrate: [0, -8, 0] },
+    chips: [],
+    legend: legend(
+      'Nanosheets again — but here each pair of stacks shares a central dividing wall (the grey ridge between them). The wall lets an n-type and a p-type transistor stand closer together than separate stacks ever could.',
+      'The doorman wraps each sheet — except where the shared wall gets in the way. A deliberate trade: a little grip for a lot of density.'
     ),
   },
 };
